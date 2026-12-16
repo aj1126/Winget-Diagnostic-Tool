@@ -70,7 +70,7 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "All test cases passed successfully." -ForegroundColor Green
 
 # Run wiki documentation update automation
-$ImageSource = "C:\Users\ajjuk\.gemini\antigravity\brain\5f3390e5-8c53-44ac-9a6b-2ba48e946b18\successful_test_run_1782060712208.png"
+$ImageSource = Join-Path $env:USERPROFILE ".gemini\antigravity\brain\5f3390e5-8c53-44ac-9a6b-2ba48e946b18\successful_test_run_1782060712208.png"
 $WikiSyncPath = Join-Path $ScriptDir "Update-Wiki.ps1"
 if (Test-Path $WikiSyncPath -ErrorAction SilentlyContinue) {
     Write-Host "Executing automated wiki documentation sync..." -ForegroundColor Cyan
