@@ -1,7 +1,7 @@
 # Cursor Rules for Winget Diagnostic Tool
 
 # Inheritance Reference
-# Imports: C:/Users/ajjuk/.gemini/config/AGENTS.md
+# Imports: ~/.gemini/config/AGENTS.md
 
 # Project-Specific Constraints
 - **Do Not Assign to Automatic Variables**: Never assign values directly to PowerShell built-in automatic variables (such as `$PSScriptRoot`, `$ErrorActionPreference`, or `$args`). Copy to custom local variables instead (e.g. `$ScriptDir = $PSScriptRoot`).
