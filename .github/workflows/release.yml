@@ -65,13 +65,19 @@ jobs:
           To execute the diagnostic and repair tool immediately with a process-level execution policy bypass, run the following command in an administrative PowerShell console:
           
           ```powershell
-          Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12; Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/aj1126/winget-diagnostic-tool/${{ github.ref_name }}/Repair-WingetAlias.ps1')
+          Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          $tool = Join-Path $env:TEMP 'Winget-Diagnostic-Tool'
+          Invoke-WebRequest -UseBasicParsing 'https://github.com/aj1126/Winget-Diagnostic-Tool/archive/refs/tags/${{ github.ref_name }}.zip' -OutFile "$tool.zip"
+          Expand-Archive -LiteralPath "$tool.zip" -DestinationPath $tool -Force
+          & "$tool\Winget-Diagnostic-Tool-VERSION_IN_FOLDER_NAME\Repair-WingetAlias.ps1"
           ```
           
           > [!NOTE]
           > Always review the code of downloaded scripts before running them with process-level bypass permissions.
           '@
-          
+
+          # GitHub names the folder inside the zip after the tag without its leading v
+          $releaseNotes = $releaseNotes.Replace('VERSION_IN_FOLDER_NAME', ('${{ github.ref_name }}' -replace '^v', ''))
           $releaseNotes | Out-File -FilePath release-notes.md -Encoding utf8 -Force
           Write-Host "Release notes successfully compiled." -ForegroundColor Green
 
