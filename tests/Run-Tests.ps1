@@ -814,6 +814,12 @@ function global:Register-ScheduledTask {
     return "MockRegisteredTask"
 }
 
+# Never install a real module from a test; the call is recorded
+function global:Install-Module {
+    param($Name, $Scope, [switch]$Force, [switch]$AllowClobber)
+    $global:CalledCmdlets.Add("Install-Module: $Name")
+}
+
 # Interactive menu prompt mock
 function global:Read-Host {
     param($Prompt)
@@ -1954,6 +1960,15 @@ foreach ($stagingCase in $stagingCases) {
         -Parameters @("-Case", $caseLetter) `
         -Assertion { param($state, $exitCode) $exitCode -eq 0 -and (($state.Output -join "`n") -match "; as expected") }
 }
+
+Add-Test -Id 97 -Tier "Tier 4" -Name "Main script without its module folder installs nothing" `
+    -Description "Run Repair-WingetAlias.ps1 alone: it must stop with a clear message and never install a module by name." `
+    -Setup { @{ NoModule = $true } } `
+    -Parameters @("-Force") `
+    -Assertion { param($state, $exitCode)
+        $calls = $state.CalledCmdlets -join "`n"
+        $exitCode -eq 1 -and $calls -match "must be next to this script" -and $calls -notmatch "Install-Module"
+    }
 
 # 4. Execution loop
 if ($PSBoundParameters.ContainsKey('Id')) {

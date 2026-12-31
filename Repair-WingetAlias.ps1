@@ -42,8 +42,8 @@ if (Test-Path $localManifest) {
     Import-Module $localManifest -Force
 } else {
     if (-not (Get-Module -ListAvailable -Name WingetDiagnosticTool)) {
-        Write-Output "Installing WingetDiagnosticTool module from PowerShell Gallery..."
-        Install-Module -Name WingetDiagnosticTool -Scope CurrentUser -Force -AllowClobber -ErrorAction Stop
+        # Nothing is downloaded here: the module comes with the project.
+        throw "The WingetDiagnosticTool folder must be next to this script. Download the whole project from https://github.com/aj1126/Winget-Diagnostic-Tool and run it from there."
     }
     Import-Module WingetDiagnosticTool -Force
 }
