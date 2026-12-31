@@ -21,7 +21,7 @@ A safe, single-profile utility engineered to diagnose and repair corrupted Windo
 To evaluate your system state and interactively apply fixes, execute the following command block from a native **Windows PowerShell** or **PowerShell Core** console:
 
 ```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $tool = Join-Path $env:TEMP 'Winget-Diagnostic-Tool'
 Invoke-WebRequest -UseBasicParsing 'https://github.com/aj1126/Winget-Diagnostic-Tool/archive/refs/heads/main.zip' -OutFile "$tool.zip"
 Expand-Archive -LiteralPath "$tool.zip" -DestinationPath $tool -Force
