@@ -22,8 +22,10 @@ To evaluate your system state and interactively apply fixes, execute the followi
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing '[https://raw.githubusercontent.com/aj1126/winget-diagnostic-tool/main/Repair-WingetAlias.ps1').Content](https://raw.githubusercontent.com/aj1126/winget-diagnostic-tool/main/Repair-WingetAlias.ps1').Content)))
-
+$tool = Join-Path $env:TEMP 'Winget-Diagnostic-Tool'
+Invoke-WebRequest -UseBasicParsing 'https://github.com/aj1126/Winget-Diagnostic-Tool/archive/refs/heads/main.zip' -OutFile "$tool.zip"
+Expand-Archive -LiteralPath "$tool.zip" -DestinationPath $tool -Force
+& "$tool\Winget-Diagnostic-Tool-main\Repair-WingetAlias.ps1"
 ```
 
 ### Unattended Enterprise Automation (RMM/Intune/MDT)
